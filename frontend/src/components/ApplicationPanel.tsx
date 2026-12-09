@@ -77,15 +77,12 @@ export default function ApplicationPanel({ jobId }: { jobId: number }) {
             ))}
           </select>
         </label>
-        <label className="flex items-center gap-2 text-sm text-slate-500">
-          Applied
-          <input
-            type="date"
-            value={application.applied_on ?? ''}
-            onChange={(e) => update({ applied_on: e.target.value || null })}
-            className="rounded-lg border border-slate-300 px-2 py-1 text-sm text-slate-700"
-          />
-        </label>
+        <span className="text-sm text-slate-500">
+          Applied{' '}
+          <span className="font-medium text-slate-700">
+            {application.applied_on ? fmtDate(parseDay(application.applied_on), { year: 'numeric' }) : 'not yet'}
+          </span>
+        </span>
       </header>
 
       <div className="grid gap-8 p-6 lg:grid-cols-3">
@@ -105,7 +102,7 @@ export default function ApplicationPanel({ jobId }: { jobId: number }) {
         </div>
         <div className="space-y-8">
           <Tasks applicationId={application.id} tasks={tasks} reload={load} />
-          <History history={history} />
+          <History applicationId={application.id} history={history} reload={load} />
         </div>
       </div>
     </section>
@@ -385,22 +382,78 @@ function Tasks({ applicationId, tasks, reload }: { applicationId: number; tasks:
 
 // --- History ---------------------------------------------------------------------------
 
-function History({ history }: { history: StatusEvent[] }) {
+// Dates are edited as plain days; stored at midday local time so they never shift a day.
+const toDay = (iso: string) => {
+  const d = new Date(iso)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+const fromDay = (day: string) => {
+  const [y, m, d] = day.split('-').map(Number)
+  return new Date(y, m - 1, d, 12).toISOString()
+}
+
+function History({ applicationId, history, reload }: { applicationId: number; history: StatusEvent[]; reload: () => void }) {
+  const [newStatus, setNewStatus] = useState<Status>('Applied')
+  const [newDay, setNewDay] = useState('')
+
+  const change = async (event: StatusEvent, changes: Partial<StatusEvent>) => {
+    await api.patch(`/status-events/${event.id}`, changes)
+    reload()
+  }
+  const remove = async (event: StatusEvent) => {
+    await api.delete(`/status-events/${event.id}`)
+    reload()
+  }
+  const add = async (e: FormEvent) => {
+    e.preventDefault()
+    if (!newDay) return
+    await api.post(`/applications/${applicationId}/history`, { status: newStatus, changed_at: fromDay(newDay) })
+    setNewDay('')
+    reload()
+  }
+
+  const field = 'rounded-lg border border-slate-300 px-2 py-1 text-sm text-slate-700'
   return (
     <div>
       <SectionTitle>History</SectionTitle>
       <ol className="relative ml-1 space-y-3 border-l border-slate-200 pl-5">
         {[...history].reverse().map((e) => (
-          <li key={e.id} className="relative">
-            <span className={`absolute -left-[26px] top-1 h-3 w-3 rounded-full ring-2 ring-white ${STATUS_FILL[e.status]}`} />
-            <div className="text-sm font-medium text-slate-800">{e.status}</div>
-            <div className="text-xs text-slate-400">
-              {new Date(e.changed_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}
-            </div>
-            {e.note && <div className="text-xs text-slate-500">{e.note}</div>}
+          <li key={e.id} className="group relative flex flex-wrap items-center gap-2">
+            <span className={`absolute -left-[26px] top-2.5 h-3 w-3 rounded-full ring-2 ring-white ${STATUS_FILL[e.status]}`} />
+            <select
+              aria-label="Pipeline step"
+              value={e.status}
+              onChange={(ev) => change(e, { status: ev.target.value as Status })}
+              className={field}
+            >
+              {STATUSES.map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+            <input
+              type="date"
+              aria-label="Date of step"
+              value={toDay(e.changed_at)}
+              onChange={(ev) => ev.target.value && change(e, { changed_at: fromDay(ev.target.value) })}
+              className={field}
+            />
+            {history.length > 1 && (
+              <button onClick={() => remove(e)} className="text-xs text-slate-300 opacity-0 hover:text-rose-600 group-hover:opacity-100" title="Remove this step">
+                ✕
+              </button>
+            )}
           </li>
         ))}
       </ol>
+      <form onSubmit={add} className="mt-3 flex flex-wrap gap-2">
+        <select aria-label="New step" value={newStatus} onChange={(e) => setNewStatus(e.target.value as Status)} className={field}>
+          {STATUSES.map((s) => (
+            <option key={s}>{s}</option>
+          ))}
+        </select>
+        <input type="date" aria-label="New step date" required value={newDay} onChange={(e) => setNewDay(e.target.value)} className={field} />
+        <button className="rounded-lg bg-slate-900 px-3 text-sm font-medium text-white hover:bg-slate-700">Add step</button>
+      </form>
     </div>
   )
 }

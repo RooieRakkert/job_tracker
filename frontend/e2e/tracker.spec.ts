@@ -1,4 +1,4 @@
-﻿import { expect, test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
 // Tracker feature: application panel (status, interviews, tasks), matrix, calendar and timeline.
 
@@ -12,10 +12,10 @@ test('plan an application: status, interview and task show up in matrix and cale
   const job = await (await request.post('/api/jobs', { data: { company: 'Tracker Co', title: 'Senior Applied Scientist' } })).json()
 
   // Job page: change status, add an interview and a task.
-  await page.goto(`/jobs/${job.id}`)
+  await page.goto(`/jobs/${job.id}?tab=application`)
   const panel = page.locator('section', { has: page.getByRole('heading', { name: 'Application' }) })
   await panel.getByLabel('Status').selectOption('Interviewing')
-  await expect(panel.getByRole('listitem').filter({ hasText: 'Interviewing' })).toBeVisible()
+  await expect(panel.getByLabel('Pipeline step').first()).toHaveValue('Interviewing')
 
   await panel.getByRole('button', { name: '+ Add interview' }).click()
   await panel.getByLabel('Stage').fill('ML system design')

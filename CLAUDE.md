@@ -19,6 +19,11 @@ Principles: YAGNI, KISS, DRY. Lightweight and fast. Cross-platform (Windows + ma
 - Datetimes (e.g. `Interview.scheduled_at`) must include a timezone offset or `Z`.
   Interviews are in Amsterdam time: send e.g. `2026-12-15T14:00:00+01:00`.
 - `GET /api/overview` returns every application with its job, history, interviews and tasks.
+- Status history is editable and is the source of truth for dates: `POST /api/applications/{id}/history`
+  `{status, changed_at}`, `PATCH`/`DELETE /api/status-events/{id}`. The application's current
+  status and `applied_on` are recomputed from it, and "Saved" moves back before earlier progress.
+  Use this (not `PATCH /api/applications/{id}` status) to record things that happened in the past.
+  Store day-only dates at midday, e.g. `2026-12-03T12:00:00+01:00`.
 
 ## Workflows Bouke will prompt
 - **"Parse new jobs"**: the app saves each listing (URL fetch, pasted text or saved HTML) as a

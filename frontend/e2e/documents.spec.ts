@@ -9,7 +9,7 @@ test('resume: create base, tailor for a job from the job page, edit and save', a
   await expect(page.getByText('Placeholder').first()).toBeVisible()
 
   const job = await (await request.post('/api/jobs', { data: { company: 'DocCo', title: 'Senior Data Scientist' } })).json()
-  await page.goto(`/jobs/${job.id}`)
+  await page.goto(`/jobs/${job.id}?tab=application`)
   await page.getByRole('button', { name: '+ Tailor from base' }).click()
   await expect(page).toHaveURL(/\/documents\?resume=\d+/)
 
@@ -28,7 +28,7 @@ test('resume: create base, tailor for a job from the job page, edit and save', a
 
 test('cover letter: create from the job page and save text', async ({ page, request }) => {
   const job = await (await request.post('/api/jobs', { data: { company: 'LetterCo', title: 'ML Engineer' } })).json()
-  await page.goto(`/jobs/${job.id}`)
+  await page.goto(`/jobs/${job.id}?tab=application`)
   await page.getByRole('button', { name: '+ New cover letter' }).click()
   await expect(page).toHaveURL(/\/documents\?letter=\d+/)
 
