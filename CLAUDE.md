@@ -18,5 +18,39 @@ Principles: YAGNI, KISS, DRY. Lightweight and fast. Cross-platform (Windows + ma
 - **Pay lookup**: search levels.fyi for the company + role + level in Amsterdam, and PATCH
   pay_min / pay_max (yearly base, EUR) with `pay_source: "levels.fyi"`. Leave blank if unsure.
 - **Tailor resume / write cover letter for job N**: read the job and the base resume version,
-  then POST a new `/api/resumes` version or `/api/cover-letters` entry.
+  then POST a new `/api/resumes` version or `/api/cover-letters` entry. Details below.
+
+## Tailor resume
+- **Base version**: a resume version with `job_id: null`. Use the one whose `role_type` matches
+  the job, else the one named `Base`. (`GET /api/resumes?role_type=...` lists by role type.)
+- **New version**: `POST /api/resumes/{base_id}/duplicate` with
+  `{"name": "<Company> - <Job title>", "job_id": N, "role_type": "<job's role_type>"}`, then
+  `PATCH /api/resumes/{new_id}` with the tailored `content`. Or POST `/api/resumes` directly with
+  `name`, `role_type`, `job_id`, `notes` (what you changed and why) and `content`.
+- Then link it: `PATCH /api/applications/{id}` with `{"resume_version_id": new_id}` (find the
+  application with `GET /api/applications?job_id=N`). Same for `cover_letter_id`.
+- **`content` is a JSON string** (validated; unknown keys are rejected; full schema at
+  `GET /api/resumes/schema`; TypeScript type in `frontend/src/documents/types.ts`):
+  ```json
+  {
+    "name": "Jane Doe",                       // first word is set in bold
+    "headline": "Senior Applied Scientist | ML, Forecasting",
+    "photo": null,                            // optional image URL or data: URI
+    "contact": {"phone": "", "email": "", "location": "", "linkedin": "", "website": null},
+    "summary": ["paragraph", "paragraph"],
+    "experience": [{"role": "", "company": "", "start": "2021", "end": "current",
+                    "location": null, "description": "one line under the title",
+                    "bullets": ["**bold** and *italic* work"]}],
+    "education": [{"degree": "", "school": "", "start": "", "end": "", "details": ["Thesis: ..."]}],
+    "skills": ["Machine Learning"],
+    "technical_skills": [{"name": "Programming", "items": ["Python", "SQL"]}],
+    "projects": [{"title": "", "description": null, "date": null, "url": null}],
+    "languages": [{"name": "Dutch", "level": "native"}]
+  }
+  ```
+- It must fit **one A4 page**: keep the base's length; tailor by reordering, rewording and
+  swapping bullets rather than adding. The editor at `/documents?resume=<id>` warns on overflow.
+- **Cover letter**: `POST /api/cover-letters` with `{"job_id": N, "content": "<Markdown>"}`.
+  Body only (greeting to sign-off); the template adds name, contact, company and date.
+  Markdown subset: paragraphs, `- ` lists, `**bold**`, `*italic*`. Keep it to one page.
 - **Add study notes**: add a Markdown file under `study/<area>/<topic>.md`.

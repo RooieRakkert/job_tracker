@@ -1,0 +1,254 @@
+/* A4 document templates (resume, cover letter) and the print stylesheet.
+   Sizes in mm/pt so the screen preview and the printed PDF match exactly. */
+
+.doc-page {
+  --doc-accent: #56719a;
+  --doc-muted: #9a9a9a;
+  --doc-font: 'Ubuntu', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  box-sizing: border-box;
+  width: 210mm;
+  min-height: 297mm;
+  background: white;
+  color: #111;
+  font-family: var(--doc-font);
+  font-size: 9.6pt;
+  line-height: 1.3;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.doc-page *,
+.doc-page *::before {
+  box-sizing: border-box;
+}
+.doc-page p,
+.doc-page ul,
+.doc-page h1,
+.doc-page h2,
+.doc-page h3 {
+  margin: 0;
+}
+.doc-page ul {
+  list-style: disc; /* Tailwind's preflight removes it */
+}
+.doc-page a {
+  color: inherit;
+  text-decoration: none;
+}
+.doc-name {
+  font-size: 32pt;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.doc-name b {
+  font-weight: 700;
+}
+.doc-headline {
+  margin-top: 1.5mm;
+  color: var(--doc-accent);
+  font-size: 11pt;
+  font-weight: 700;
+}
+
+/* --- Resume: blue sidebar left, timeline right --------------------------------------- */
+
+.resume {
+  display: flex;
+}
+.rs-side {
+  width: 64.5mm;
+  flex-shrink: 0;
+  padding: 7mm 5mm 6mm 3.5mm;
+  background: var(--doc-accent);
+  color: white;
+  font-size: 7.8pt;
+  line-height: 1.3;
+}
+.rs-photo {
+  display: block;
+  width: 42mm;
+  height: 42mm;
+  margin: 0 auto 6mm 5mm;
+  border: 0.9mm solid white;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.rs-contact {
+  display: grid;
+  gap: 1.8mm;
+  font-size: 10pt;
+  font-weight: 300;
+}
+.rs-contact div {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  overflow-wrap: anywhere;
+}
+.rs-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 7mm;
+  height: 7mm;
+  border-radius: 50%;
+  background: white;
+  color: var(--doc-accent);
+}
+.rs-icon svg {
+  width: 4mm;
+  height: 4mm;
+}
+.rs-side h2 {
+  margin: 4mm 0 2.5mm;
+  font-size: 15pt;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.rs-side section + section::before {
+  content: '';
+  display: block;
+  width: 52mm;
+  margin: 5mm auto 0;
+  border-top: 0.25mm solid rgb(255 255 255 / 0.85);
+}
+.rs-side section + section h2 {
+  margin-top: 3mm;
+}
+.rs-side ul {
+  padding-left: 4.5mm;
+}
+.rs-edu + .rs-edu {
+  margin-top: 3.5mm;
+}
+.rs-edu b {
+  font-weight: 700;
+}
+.rs-group {
+  font-style: italic;
+}
+
+.rs-main {
+  flex: 1;
+  min-width: 0;
+  padding: 6mm 6mm 6mm 4.5mm;
+}
+.rs-summary {
+  margin-top: 4mm;
+}
+.rs-main h2 {
+  margin-top: 3.5mm;
+  padding-bottom: 2.5mm;
+  border-bottom: 0.25mm solid #a8a8a8;
+  color: var(--doc-accent);
+  font-size: 15pt;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.rs-timeline {
+  margin-left: 2.5mm;
+  padding: 3mm 0 1mm 6mm;
+  border-left: 0.3mm solid #c8c8c8;
+}
+.rs-entry {
+  position: relative;
+  margin-bottom: 5mm;
+}
+.rs-entry::before {
+  content: '';
+  position: absolute;
+  top: 1.2mm;
+  left: -7.25mm;
+  width: 2.2mm;
+  height: 2.2mm;
+  border-radius: 50%;
+  background: #b5b5b5;
+}
+.rs-entry-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3mm;
+  margin-bottom: 1.5mm;
+  font-size: 11.5pt;
+}
+.rs-entry-head b {
+  font-weight: 700;
+}
+.rs-dates {
+  flex-shrink: 0;
+  color: var(--doc-muted);
+  font-size: 9pt;
+}
+.rs-entry ul {
+  padding-left: 8mm;
+}
+
+/* --- Cover letter: same header, slim accent bar ---------------------------------------- */
+
+.letter {
+  display: flex;
+}
+.lt-bar {
+  width: 9mm;
+  flex-shrink: 0;
+  background: var(--doc-accent);
+}
+.lt-body {
+  flex: 1;
+  padding: 16mm 20mm 16mm 15mm;
+  font-size: 10.5pt;
+  line-height: 1.45;
+}
+.lt-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 5mm;
+  margin-top: 3mm;
+  padding-bottom: 4mm;
+  border-bottom: 0.25mm solid #a8a8a8;
+  color: #444;
+  font-size: 9pt;
+}
+.lt-meta {
+  display: flex;
+  justify-content: space-between;
+  margin: 9mm 0 7mm;
+}
+.lt-meta .rs-dates {
+  font-size: 10pt;
+}
+.lt-text p,
+.lt-text ul {
+  margin-bottom: 3.5mm;
+}
+.lt-text ul {
+  padding-left: 6mm;
+}
+
+/* --- Print: only the document, at exact A4 ------------------------------------------- */
+
+@media screen {
+  .print-root {
+    display: none;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  html,
+  body {
+    margin: 0;
+    background: white !important;
+  }
+  body > :not(.print-root) {
+    display: none !important;
+  }
+  .print-root .doc-page {
+    height: 297mm;
+    overflow: hidden;
+  }
+}
