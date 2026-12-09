@@ -21,6 +21,7 @@ from .models import (
     Task,
     TaskBase,
 )
+from .tracker import router as tracker_router
 
 # --- Hooks: keep the tracker consistent without extra client calls ----------------------
 
@@ -78,6 +79,7 @@ api.include_router(crud_router(Interview, InterviewBase, "interviews", filters=[
 api.include_router(crud_router(Task, TaskBase, "tasks", filters=["application_id", "done"]))
 api.include_router(documents.router)  # resumes: validated JSON content, duplicate, schema
 api.include_router(crud_router(CoverLetter, CoverLetterBase, "cover-letters", filters=["job_id"]))
+api.include_router(tracker_router)
 
 
 # --- Study notes: plain Markdown files under /study, so new topics are just new files --
