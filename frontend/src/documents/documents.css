@@ -148,12 +148,15 @@
 }
 .rs-timeline {
   margin-left: 2.5mm;
-  padding: 3mm 0 1mm 6mm;
+  padding: 3mm 0 0 6mm;
   border-left: 0.3mm solid #c8c8c8;
 }
 .rs-entry {
   position: relative;
   margin-bottom: 5mm;
+}
+.rs-entry:last-child {
+  margin-bottom: 0;
 }
 .rs-entry::before {
   content: '';
