@@ -4,6 +4,11 @@ Local job hunt tracker (FastAPI + SQLite backend in `backend/`, React frontend i
 Principles: YAGNI, KISS, DRY. Lightweight and fast. Cross-platform (Windows + macOS).
 
 ## Rules
+- **Before finalizing any feature (commit to main, merge, or "done"), run the full test suite
+  and make sure it passes:** `.\test.ps1` (Windows) or `./test.sh` (macOS). It runs lint,
+  backend pytest, the frontend type check/build and the Playwright end-to-end tests.
+- Every feature adds end-to-end tests for its user flows in `frontend/e2e/<feature>.spec.ts`
+  (and backend tests in `backend/tests/`). E2E tests use their own temp database and ports.
 - Local git only. Never add a remote or push.
 - `data/` (database, listing backups, resume PDFs) is personal and gitignored. Never commit it.
 - The app has **no built-in LLM and no API key**. Claude Code does all language work when

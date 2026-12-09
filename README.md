@@ -58,10 +58,15 @@ To move your data to another machine, copy the `data/` folder.
 
 ## Development
 
-```bash
-cd backend
-uv run pytest        # tests
-uv run ruff check .  # lint
+Run the full test suite (lint, backend tests, type check, browser end-to-end tests) with
+one command. Always run it before finalizing a feature:
+
+```powershell
+.\test.ps1       # Windows
+./test.sh        # macOS / Linux
 ```
+
+End-to-end tests live in `frontend/e2e/` and run against a throwaway database, so your
+data is never touched.
 
 API docs: http://localhost:8000/docs
