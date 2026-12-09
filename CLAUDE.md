@@ -15,6 +15,11 @@ Principles: YAGNI, KISS, DRY. Lightweight and fast. Cross-platform (Windows + ma
   Bouke asks, and writes results through the app's API (http://localhost:8000/api, docs at
   `/docs`). Start the app with `start.ps1` / `start.sh` if it isn't running.
 
+## API notes
+- Datetimes (e.g. `Interview.scheduled_at`) must include a timezone offset or `Z`.
+  Interviews are in Amsterdam time: send e.g. `2026-12-15T14:00:00+01:00`.
+- `GET /api/overview` returns every application with its job, history, interviews and tasks.
+
 ## Workflows Bouke will prompt
 - **"Parse new jobs"**: the app saves each listing (URL fetch, pasted text or saved HTML) as a
   job with a snapshot. Find jobs whose `description` is empty, read their snapshot text, and
