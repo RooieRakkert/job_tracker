@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { Link } from 'react-router'
 import { api, ROLE_TYPES, STATUSES, type Application, type Job, type Status } from '../api.ts'
 import PageHeader from '../components/PageHeader.tsx'
 
@@ -99,13 +100,9 @@ export default function Tracker() {
               <tr key={application.id} className="hover:bg-slate-50">
                 <td className="px-4 py-3 font-medium text-slate-900">{job.company}</td>
                 <td className="px-4 py-3">
-                  {job.url ? (
-                    <a href={job.url} target="_blank" rel="noreferrer" className="hover:text-indigo-600 hover:underline">
-                      {job.title}
-                    </a>
-                  ) : (
-                    job.title
-                  )}
+                  <Link to={`/jobs/${job.id}`} className="hover:text-indigo-600 hover:underline">
+                    {job.title}
+                  </Link>
                 </td>
                 <td className="px-4 py-3 text-slate-500">{job.role_type ?? '—'}</td>
                 <td className="px-4 py-3 text-slate-500">{formatPay(job)}</td>

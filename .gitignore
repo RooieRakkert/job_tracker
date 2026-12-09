@@ -6,6 +6,9 @@
 # Local data: database, listing backups, generated PDFs, personal files
 data/
 
+# Git worktrees for parallel feature branches
+.worktrees/
+
 # Python
 .venv/
 __pycache__/
