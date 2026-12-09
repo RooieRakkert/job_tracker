@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import './index.css'
 import Layout from './components/Layout.tsx'
+import Calendar from './pages/Calendar.tsx'
 import JobPage from './pages/JobPage.tsx'
 import Placeholder from './pages/Placeholder.tsx'
 import Study from './pages/Study.tsx'
@@ -15,10 +16,7 @@ createRoot(document.getElementById('root')!).render(
         <Route element={<Layout />}>
           <Route index element={<Tracker />} />
           <Route path="jobs/:jobId" element={<JobPage />} />
-          <Route
-            path="calendar"
-            element={<Placeholder title="Calendar" text="Interviews, tasks and a per-application timeline will live here." />}
-          />
+          <Route path="calendar" element={<Calendar />} />
           <Route
             path="documents"
             element={<Placeholder title="Resume & cover letters" text="Tailored resume versions and cover letters, exported as PDF." />}
