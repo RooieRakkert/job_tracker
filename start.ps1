@@ -3,7 +3,6 @@
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 uv sync --project backend --quiet
 if (-not (Test-Path frontend/node_modules)) { npm --prefix frontend install --no-fund --no-audit }
 

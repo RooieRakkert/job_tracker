@@ -51,7 +51,7 @@ api = APIRouter(prefix="/api")
 
 @api.get("/health")
 def health() -> dict[str, Any]:
-    return {"ok": True, "llm_configured": settings.anthropic_api_key is not None}
+    return {"ok": True}
 
 
 @api.get("/applications/{application_id}/history", response_model=list[StatusEvent])

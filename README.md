@@ -33,18 +33,17 @@ Open a new terminal afterwards so the tools are on your PATH.
 If Windows refuses to run scripts, allow your own local scripts once with
 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
-The script creates `.env` from `.env.example`, installs dependencies on first run, starts
+The script installs dependencies on first run, starts
 the API on http://localhost:8000 and opens the app on http://localhost:5173.
 Ctrl+C stops both.
 
 **Docker (optional):** `docker compose up --build`, then open http://localhost:8000.
 
-## Anthropic API key
+## Working with Claude
 
-LLM features (job extraction, resume and cover letter drafting) need an Anthropic API key.
-Open `.env` and set `ANTHROPIC_API_KEY=...`. The `.env` file is gitignored: never commit
-it or paste the key anywhere else. See
-[API key best practices](https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure).
+The app has no built-in LLM and needs no API key. Parsing listings, looking up pay, and
+tailoring resumes and cover letters is done by prompting Claude Code in this repo, which
+reads and writes the app's data through its API. See `CLAUDE.md` for the workflows.
 
 ## Layout
 

@@ -4,7 +4,6 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-[ -f .env ] || cp .env.example .env
 uv sync --project backend --quiet
 [ -d frontend/node_modules ] || npm --prefix frontend install --no-fund --no-audit
 
