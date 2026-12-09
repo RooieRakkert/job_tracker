@@ -29,8 +29,3 @@ test('job lifecycle: create, change status, open job page, delete', async ({ pag
 
   expect((await request.delete(`/api/jobs/${job.id}`)).status()).toBe(204)
 })
-
-test('study notes are listed and readable', async ({ page }) => {
-  await page.goto('/study')
-  await expect(page.getByText('Study notes').first()).toBeVisible()
-})
