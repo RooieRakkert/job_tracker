@@ -16,7 +16,9 @@ POSTING = {
         "address": {"addressLocality": "Amsterdam", "addressCountry": "Netherlands"},
     },
     # Escaped HTML, as many job sites embed it.
-    "description": html.escape("<p>Build <b>ranking</b> models.</p><ul><li>Python</li><li>SQL</li></ul>"),
+    "description": html.escape(
+        "<p>Build <b>ranking</b> models.</p><ul><li>Python</li><li>SQL</li></ul>"
+    ),
     "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "EUR",
