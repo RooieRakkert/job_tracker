@@ -5,7 +5,7 @@ Principles: YAGNI, KISS, DRY. Lightweight and fast. Cross-platform (Windows + ma
 
 ## Rules
 - **Before finalizing any feature (commit to main, merge, or "done"), run the full test suite
-  and make sure it passes:** `.\test.ps1` (Windows) or `./test.sh` (macOS). It runs lint,
+  and make sure it passes:** `.\test.cmd` (Windows) or `./test.sh` (macOS). It runs lint,
   backend pytest, the frontend type check/build and the Playwright end-to-end tests.
 - Every feature adds end-to-end tests for its user flows in `frontend/e2e/<feature>.spec.ts`
   (and backend tests in `backend/tests/`). E2E tests use their own temp database and ports.

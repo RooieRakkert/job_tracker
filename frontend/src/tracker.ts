@@ -179,5 +179,11 @@ export function useOverview() {
   useEffect(() => {
     load()
   }, [load])
+  // The backend may still be starting when the page opens: keep retrying until it answers.
+  useEffect(() => {
+    if (!error) return
+    const timer = setInterval(load, 2000)
+    return () => clearInterval(timer)
+  }, [error, load])
   return { items, error, loaded, load }
 }

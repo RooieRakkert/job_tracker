@@ -102,7 +102,8 @@ export default function Tracker() {
 
       {error && (
         <div className="mb-4 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
-          Can't reach the backend. Is it running? ({error})
+          Can't reach the backend yet. Retrying every 2 seconds. If this stays, check the terminal running
+          start.cmd for errors. ({error})
         </div>
       )}
 

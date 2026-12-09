@@ -26,12 +26,11 @@ Open a new terminal afterwards so the tools are on your PATH.
 ## Run
 
 ```powershell
-.\start.ps1      # Windows
+.\start.cmd      # Windows (PowerShell or Command Prompt, or double-click it)
 ./start.sh       # macOS / Linux
 ```
 
-If Windows refuses to run scripts, allow your own local scripts once with
-`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+`start.cmd` runs `start.ps1` without needing to change Windows' script execution policy.
 
 The script installs dependencies on first run, starts
 the API on http://localhost:8000 and opens the app on http://localhost:5173.
@@ -62,7 +61,7 @@ Run the full test suite (lint, backend tests, type check, browser end-to-end tes
 one command. Always run it before finalizing a feature:
 
 ```powershell
-.\test.ps1       # Windows
+.\test.cmd       # Windows
 ./test.sh        # macOS / Linux
 ```
 
