@@ -1,11 +1,9 @@
 from typing import Any
 
-from fastapi import APIRouter, HTTPException
-from fastapi.responses import PlainTextResponse
+from fastapi import APIRouter
 from sqlmodel import Session, select
 
 from . import documents
-from .config import settings
 from .crud import crud_router
 from .db import SessionDep
 from .models import (
@@ -21,6 +19,7 @@ from .models import (
     Task,
     TaskBase,
 )
+from .study import router as study_router
 from .tracker import router as tracker_router
 
 # --- Hooks: keep the tracker consistent without extra client calls ----------------------
@@ -81,23 +80,4 @@ api.include_router(documents.router)  # resumes: validated JSON content, duplica
 api.include_router(crud_router(CoverLetter, CoverLetterBase, "cover-letters", filters=["job_id"]))
 api.include_router(tracker_router)
 
-
-# --- Study notes: plain Markdown files under /study, so new topics are just new files --
-
-
-@api.get("/study")
-def list_study_notes() -> list[dict[str, str]]:
-    root = settings.study_dir
-    return [
-        {"path": p.relative_to(root).as_posix(), "title": p.stem.replace("-", " ").title()}
-        for p in sorted(root.rglob("*.md"))
-    ]
-
-
-@api.get("/study/{path:path}", response_class=PlainTextResponse)
-def read_study_note(path: str) -> str:
-    root = settings.study_dir.resolve()
-    file = (root / path).resolve()
-    if not file.is_relative_to(root) or file.suffix != ".md" or not file.is_file():
-        raise HTTPException(404, "Note not found")
-    return file.read_text(encoding="utf-8")
+api.include_router(study_router)
