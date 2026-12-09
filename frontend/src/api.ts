@@ -49,6 +49,9 @@ export interface Application {
 export interface StudyNote {
   path: string
   title: string
+  area: string // folder, e.g. "ml"; "" for files in the study root
+  summary: string // from optional front matter
+  snippet?: string // only in search results (GET /study?q=...)
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
