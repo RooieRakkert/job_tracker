@@ -30,6 +30,9 @@ Open a new terminal afterwards so the tools are on your PATH.
 ./start.sh       # macOS / Linux
 ```
 
+If Windows refuses to run scripts, allow your own local scripts once with
+`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
 The script creates `.env` from `.env.example`, installs dependencies on first run, starts
 the API on http://localhost:8000 and opens the app on http://localhost:5173.
 Ctrl+C stops both.
