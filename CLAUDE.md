@@ -22,9 +22,17 @@ Principles: YAGNI, KISS, DRY. Lightweight and fast. Cross-platform (Windows + ma
 
 ## Workflows Bouke will prompt
 - **"Parse new jobs"**: the app saves each listing (URL fetch, pasted text or saved HTML) as a
-  job with a snapshot. Find jobs whose `description` is empty, read their snapshot text, and
-  PATCH `/api/jobs/{id}` with: company, title, location, region, role_type (Data Science /
-  ML Engineering / Applied Science), seniority, yoe_min/max, tech_stack, description (Markdown).
+  job with a snapshot; only structured page data (JSON-LD, og:title) is prefilled.
+  1. `GET /api/jobs/unparsed` returns `[{job, snapshot_id, text}]`: every job without a
+     `role_type` or `description`, with the text of its latest listing snapshot.
+     (Older backups: `GET /api/jobs/{id}/snapshots`, then `GET /api/snapshots/{id}`.)
+  2. For each, `PATCH /api/jobs/{id}` with: company, title, location, region, role_type
+     (exactly `Data Science` / `ML Engineering` / `Applied Science`, pick the closest),
+     seniority (`Senior` / `Staff` / `Other`), yoe_min/max, tech_stack (list of strings),
+     description (clean Markdown: short summary, then responsibilities / requirements as
+     bullets). Always set role_type and description, so the job leaves the unparsed list.
+     If the listing states a salary and pay_source is empty, also set pay_min/pay_max
+     (yearly base) with `pay_source: "listing"`. Never overwrite `pay_source: "manual"`.
 - **Pay lookup**: search levels.fyi for the company + role + level in Amsterdam, and PATCH
   pay_min / pay_max (yearly base, EUR) with `pay_source: "levels.fyi"`. Leave blank if unsure.
 - **Tailor resume / write cover letter for job N**: read the job and the base resume version,
