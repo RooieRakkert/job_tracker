@@ -3,6 +3,7 @@ import tempfile
 
 # Point the app at a throwaway data dir before it is imported.
 os.environ["DATA_DIR"] = tempfile.mkdtemp(prefix="job_tracker_test_")
+os.environ["FRONTEND_DIST"] = os.path.join(os.environ["DATA_DIR"], "no-dist")
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

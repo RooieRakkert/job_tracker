@@ -33,4 +33,6 @@ def test_job_lifecycle(client):
 
 
 def test_study_notes_cannot_escape_folder(client):
-    assert client.get("/api/study/../.env").status_code == 404
+    # %2F keeps the client from normalizing the path; the server must still refuse it.
+    assert client.get("/api/study/..%2F..%2FCLAUDE.md").status_code == 404
+    assert client.get("/api/does-not-exist").status_code == 404
