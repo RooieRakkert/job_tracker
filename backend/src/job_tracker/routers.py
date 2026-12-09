@@ -4,6 +4,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import PlainTextResponse
 from sqlmodel import Session, select
 
+from . import documents
 from .config import settings
 from .crud import crud_router
 from .db import SessionDep
@@ -16,8 +17,6 @@ from .models import (
     InterviewBase,
     Job,
     JobBase,
-    ResumeVersion,
-    ResumeVersionBase,
     StatusEvent,
     Task,
     TaskBase,
@@ -77,9 +76,7 @@ api.include_router(
 )
 api.include_router(crud_router(Interview, InterviewBase, "interviews", filters=["application_id"]))
 api.include_router(crud_router(Task, TaskBase, "tasks", filters=["application_id", "done"]))
-api.include_router(
-    crud_router(ResumeVersion, ResumeVersionBase, "resumes", filters=["job_id", "role_type"])
-)
+api.include_router(documents.router)  # resumes: validated JSON content, duplicate, schema
 api.include_router(crud_router(CoverLetter, CoverLetterBase, "cover-letters", filters=["job_id"]))
 
 
