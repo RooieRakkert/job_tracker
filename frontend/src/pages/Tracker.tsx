@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { api, ROLE_TYPES, STATUSES, type Application, type Job, type RoleType, type Status } from '../api.ts'
+import AddJob from '../components/AddJob.tsx'
 import PageHeader from '../components/PageHeader.tsx'
 import {
   daysBetween,
@@ -105,14 +106,7 @@ export default function Tracker() {
         </div>
       )}
 
-      {adding && (
-        <AddJobForm
-          onAdded={() => {
-            setAdding(false)
-            load()
-          }}
-        />
-      )}
+      {adding && <AddJob />}
 
       {items.length > 0 && (
         <div className="mb-4 flex flex-wrap items-center gap-3">
@@ -287,37 +281,5 @@ function Updated({ item }: { item: OverviewItem }) {
     >
       {days === 0 ? 'today' : `${days}d ago`}
     </span>
-  )
-}
-
-const inputClass =
-  'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100'
-
-function AddJobForm({ onAdded }: { onAdded: () => void }) {
-  const submit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const form = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>
-    await api.post('/jobs', {
-      company: form.company,
-      title: form.title,
-      url: form.url || null,
-      role_type: form.role_type || null,
-    })
-    onAdded()
-  }
-
-  return (
-    <form onSubmit={submit} className="mb-6 grid grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm md:grid-cols-5">
-      <input name="company" required placeholder="Company" className={inputClass} />
-      <input name="title" required placeholder="Job title" className={inputClass} />
-      <input name="url" type="url" placeholder="Listing URL" className={inputClass} />
-      <select name="role_type" className={inputClass} defaultValue="">
-        <option value="">Type…</option>
-        {ROLE_TYPES.map((r) => (
-          <option key={r}>{r}</option>
-        ))}
-      </select>
-      <button className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">Save</button>
-    </form>
   )
 }

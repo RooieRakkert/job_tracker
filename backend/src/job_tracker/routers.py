@@ -8,6 +8,7 @@ from . import documents
 from .config import settings
 from .crud import crud_router
 from .db import SessionDep
+from .ingest import ingest_router
 from .models import (
     Application,
     ApplicationBase,
@@ -64,6 +65,8 @@ def application_history(application_id: int, session: SessionDep):
     return session.exec(stmt).all()
 
 
+# Before the jobs CRUD router, so /jobs/unparsed is not read as /jobs/{id}.
+api.include_router(ingest_router(on_job_created=_job_created))
 api.include_router(crud_router(Job, JobBase, "jobs", after_create=_job_created))
 api.include_router(
     crud_router(
