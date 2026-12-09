@@ -1,0 +1,31 @@
+[project]
+name = "job-tracker"
+version = "0.1.0"
+description = "Local job hunt tracker: applications, interviews, resumes and study notes."
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.166.0",
+    "pydantic-settings>=2.16.4",
+    "sqlmodel>=0.0.50",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
