@@ -26,7 +26,12 @@ export default function ResumeTemplate({ resume: r }: { resume: Resume }) {
   return (
     <div className="doc-page resume">
       <aside className="rs-side">
-        {r.photo && <img className="rs-photo" src={r.photo} alt="" />}
+        <img
+          className="rs-photo"
+          src={r.photo ?? '/api/profile/photo'}
+          alt=""
+          onError={(e) => (e.currentTarget.style.display = 'none')}
+        />
         {contact.length > 0 && (
           <div className="rs-contact">
             {contact.map(([key, value]) => (

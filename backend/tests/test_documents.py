@@ -57,3 +57,18 @@ def test_duplicate_resume_for_job(client):
 def test_resume_schema(client):
     schema = client.get("/api/resumes/schema").json()
     assert "experience" in schema["properties"]
+
+
+def test_profile_photo(client):
+    from job_tracker.config import settings
+
+    assert client.get("/api/profile/photo").status_code == 404
+    folder = settings.data_dir / "profile"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "photo.png").write_bytes(b"\x89PNG fake")
+    try:
+        response = client.get("/api/profile/photo")
+        assert response.status_code == 200
+        assert response.headers["content-type"] == "image/png"
+    finally:
+        (folder / "photo.png").unlink()

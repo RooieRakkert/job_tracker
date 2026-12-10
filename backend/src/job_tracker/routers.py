@@ -20,6 +20,7 @@ from .models import (
     Task,
     TaskBase,
 )
+from .profile import router as profile_router
 from .study import router as study_router
 from .tracker import router as tracker_router
 
@@ -84,3 +85,4 @@ api.include_router(crud_router(CoverLetter, CoverLetterBase, "cover-letters", fi
 api.include_router(tracker_router)
 
 api.include_router(study_router)
+api.include_router(profile_router)

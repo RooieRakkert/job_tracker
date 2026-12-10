@@ -14,7 +14,7 @@ test('plan an application: status, interview and task show up in matrix and cale
   // Job page: change status, add an interview and a task.
   await page.goto(`/jobs/${job.id}?tab=application`)
   const panel = page.locator('section', { has: page.getByRole('heading', { name: 'Application' }) })
-  await panel.getByLabel('Status').selectOption('Interviewing')
+  await panel.getByLabel('Status', { exact: true }).selectOption('Interviewing')
   await expect(panel.getByLabel('Pipeline step').first()).toHaveValue('Interviewing')
 
   await panel.getByRole('button', { name: '+ Add interview' }).click()
@@ -53,4 +53,30 @@ test('plan an application: status, interview and task show up in matrix and cale
   await expect(page).toHaveURL(`/jobs/${job.id}`)
 
   expect((await request.delete(`/api/jobs/${job.id}`)).status()).toBe(204)
+})
+
+test('application timeline: status steps and tasks together, with explainers', async ({ page, request }) => {
+  const job = await (await request.post('/api/jobs', { data: { company: 'Timeline Co', title: 'Staff Data Scientist' } })).json()
+  const [application] = await (await request.get(`/api/applications?job_id=${job.id}`)).json()
+  await request.post(`/api/applications/${application.id}/history`, {
+    data: { status: 'Applied', changed_at: '2026-12-03T12:00:00+01:00' },
+  })
+  await request.post('/api/tasks', { data: { application_id: application.id, title: 'Send portfolio', due_on: '2026-12-20' } })
+
+  // The Application tab opens on the timeline: status steps and tasks, no extra clicks.
+  await page.goto(`/jobs/${job.id}?tab=application`)
+  const timeline = page.locator('section', { has: page.getByRole('heading', { name: 'Timeline' }) })
+  await expect(timeline.getByLabel('Pipeline step').first()).toHaveValue('Applied')
+  await expect(timeline.getByRole('listitem').filter({ hasText: 'Send portfolio' })).toBeVisible()
+  // Newest first: the task due on 20 Dec comes before the step on 3 Dec.
+  const rows = timeline.getByRole('listitem')
+  await expect(rows.first()).toContainText('Send portfolio')
+
+  // Hover explainers on "status" and "task" say what the calendar shows.
+  await page.getByRole('button', { name: 'What is a task?' }).hover()
+  await expect(page.getByRole('tooltip')).toContainText('show up in the calendar')
+  await page.getByRole('button', { name: 'What is a status step?' }).hover()
+  await expect(page.getByRole('tooltip')).toContainText('not shown in the calendar')
+
+  await request.delete(`/api/jobs/${job.id}`)
 })

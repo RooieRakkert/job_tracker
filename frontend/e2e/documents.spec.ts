@@ -7,6 +7,8 @@ test('resume: create base, tailor for a job from the job page, edit and save', a
   await page.goto('/documents')
   await page.getByRole('button', { name: 'Create base resume' }).click()
   await expect(page.getByText('Placeholder').first()).toBeVisible()
+  // The profile photo (data/profile/photo.jpg) is shown top-left on every resume.
+  await expect(page.locator('.rs-photo').first()).toHaveAttribute('src', '/api/profile/photo')
 
   const job = await (await request.post('/api/jobs', { data: { company: 'DocCo', title: 'Senior Data Scientist' } })).json()
   await page.goto(`/jobs/${job.id}?tab=application`)

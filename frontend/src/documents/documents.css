@@ -66,9 +66,9 @@
 }
 .rs-photo {
   display: block;
-  width: 42mm;
-  height: 42mm;
-  margin: 0 auto 6mm 5mm;
+  width: 34mm;
+  height: 34mm;
+  margin: 0 auto 4mm 5mm;
   border: 0.9mm solid white;
   border-radius: 50%;
   object-fit: cover;
