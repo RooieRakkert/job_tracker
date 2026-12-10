@@ -4,7 +4,7 @@ import json
 import httpx2
 import pytest
 
-from job_tracker import ingest
+from job_tracker import listing
 
 POSTING = {
     "@context": "https://schema.org",
@@ -50,7 +50,7 @@ def serve(monkeypatch):
                 status, text=html, headers={"content-type": "text/html"}, request=request
             )
 
-        monkeypatch.setattr(ingest.httpx2, "get", fake_get)
+        monkeypatch.setattr(listing.httpx2, "get", fake_get)
 
     return set_response
 
@@ -109,7 +109,7 @@ def test_fetch_error_is_rejected(client, monkeypatch):
     def fail(url, **_kwargs):
         raise httpx2.ConnectError("boom")
 
-    monkeypatch.setattr(ingest.httpx2, "get", fail)
+    monkeypatch.setattr(listing.httpx2, "get", fail)
     res = client.post("/api/jobs/ingest", json={"url": "https://down.example.com/5"})
     assert res.status_code == 422
 

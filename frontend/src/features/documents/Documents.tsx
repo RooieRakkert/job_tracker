@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router'
-import { api, ROLE_TYPES, type Job, type RoleType } from '../api.ts'
-import PageHeader from '../components/PageHeader.tsx'
-import A4Preview from '../documents/A4Preview.tsx'
-import CoverLetterTemplate from '../documents/CoverLetterTemplate.tsx'
-import ResumeTemplate from '../documents/ResumeTemplate.tsx'
-import { findBase, parseResume, printDocument, SAMPLE_RESUME, type CoverLetter, type Resume, type ResumeVersion } from '../documents/types.ts'
-import { card, inputClass, jobLabel, primaryButton, secondaryButton } from '../documents/ui.ts'
+import { api, ROLE_TYPES, type Job, type RoleType } from '../../shared/api.ts'
+import PageHeader from '../../shared/PageHeader.tsx'
+import A4Preview from './A4Preview.tsx'
+import CoverLetterTemplate from './CoverLetterTemplate.tsx'
+import ResumeTemplate from './ResumeTemplate.tsx'
+import { findBase, parseResume, printDocument, SAMPLE_RESUME, type CoverLetter, type Resume, type ResumeVersion } from './types.ts'
+import { card, inputClass, jobLabel, primaryButton, secondaryButton } from '../../shared/ui.ts'
 
 // /documents?tab=letters&letter=3   /documents?resume=5   (&print=1 opens the print dialog)
 export default function Documents() {

@@ -1,10 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
-import { api, ROLE_TYPES, type Job } from '../api.ts'
-import { ingestListing } from '../ingest.ts'
-
-export const inputClass =
-  'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100'
+import { api, ROLE_TYPES, type Job } from '../../shared/api.ts'
+import { inputClass } from '../../shared/ui.ts'
+import { ingestListing } from './ingest.ts'
 
 const MODES = { url: 'Link', paste: 'Paste text', file: 'HTML file', manual: 'Manual' } as const
 type Mode = keyof typeof MODES

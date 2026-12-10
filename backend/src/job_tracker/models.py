@@ -99,14 +99,17 @@ class Application(ApplicationBase, table=True):
     created_at: datetime = Field(default_factory=utcnow)
 
 
-class StatusEvent(SQLModel, table=True):
-    """Status history, written automatically whenever an application's status changes."""
+class StatusEventBase(SQLModel):
+    """One step in an application's status history (the source of truth for its dates)."""
 
-    id: int | None = Field(default=None, primary_key=True)
-    application_id: int = Field(foreign_key="application.id", index=True, ondelete="CASCADE")
     status: Status
     changed_at: datetime = Field(default_factory=utcnow)
     note: str | None = None
+
+
+class StatusEvent(StatusEventBase, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    application_id: int = Field(foreign_key="application.id", index=True, ondelete="CASCADE")
 
 
 class InterviewBase(SQLModel):

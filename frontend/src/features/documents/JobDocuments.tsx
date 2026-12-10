@@ -1,9 +1,9 @@
 // Owned by the resume & cover letter feature: documents tailored for this job.
 import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { api, type Application, type Job } from '../api.ts'
-import { findBase, type CoverLetter, type ResumeVersion } from '../documents/types.ts'
-import { card, inputClass, secondaryButton } from '../documents/ui.ts'
+import { api, type Application, type Job } from '../../shared/api.ts'
+import { findBase, type CoverLetter, type ResumeVersion } from './types.ts'
+import { card, inputClass, secondaryButton } from '../../shared/ui.ts'
 
 export default function JobDocuments({ jobId }: { jobId: number }) {
   const navigate = useNavigate()

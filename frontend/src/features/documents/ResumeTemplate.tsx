@@ -1,7 +1,7 @@
 // A4 resume: blue sidebar (photo, contact, education, skills, languages) and a
 // timeline of experience on the right. Styles in documents.css.
 import type { ReactNode } from 'react'
-import { Inline } from './Markdown.tsx'
+import { Inline } from './DocText.tsx'
 import type { Resume } from './types.ts'
 
 const ICONS: Record<string, ReactNode> = {

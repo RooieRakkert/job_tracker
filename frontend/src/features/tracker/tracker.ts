@@ -1,6 +1,6 @@
 // Tracker feature: types, colors and date helpers shared by the matrix, panel and calendar.
 import { useCallback, useEffect, useState } from 'react'
-import { api, type Application, type Job, type Status } from './api.ts'
+import { api, type Application, type Job, type Status } from '../../shared/api.ts'
 
 export interface StatusEvent {
   id: number
@@ -67,9 +67,6 @@ export const STATUS_FILL: Record<Status, string> = {
   Withdrawn: 'bg-slate-400',
   Ghosted: 'bg-zinc-300',
 }
-
-export const inputClass =
-  'w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100'
 
 // --- Dates: due_on / applied_on are plain local dates, scheduled_at is an instant ------
 

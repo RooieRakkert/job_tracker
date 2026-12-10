@@ -1,7 +1,7 @@
 // Gantt-style timeline: one row per application, status spans plus interview / task markers.
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { STATUSES, type Status } from '../api.ts'
+import { STATUSES, type Status } from '../../shared/api.ts'
 import {
   addDays,
   daysBetween,
@@ -12,7 +12,7 @@ import {
   STATUS_FILL,
   today,
   type OverviewItem,
-} from '../tracker.ts'
+} from './tracker.ts'
 
 const DAY = 86_400_000
 const PX = 18 // pixels per day
@@ -39,7 +39,7 @@ function spansOf({ application, history }: OverviewItem): Span[] {
     .filter((s) => s.end > s.start)
 }
 
-export default function Timeline({ items }: { items: OverviewItem[] }) {
+export default function GanttTimeline({ items }: { items: OverviewItem[] }) {
   const [showClosed, setShowClosed] = useState(false)
   const scroller = useRef<HTMLDivElement>(null)
 

@@ -1,4 +1,4 @@
-import type { Job } from '../api.ts'
+import type { Job } from './api.ts'
 
 export const inputClass =
   'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100'

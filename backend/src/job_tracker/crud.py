@@ -4,20 +4,13 @@ from collections.abc import Callable, Sequence
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Request
-from pydantic import BaseModel, TypeAdapter, create_model
+from pydantic import TypeAdapter
 from sqlmodel import Session, SQLModel, select
 
 from .db import SessionDep
+from .schemas import partial_model
 
 Hook = Callable[[Session, Any], None]
-
-
-def partial_model(model: type[SQLModel]) -> type[BaseModel]:
-    """Same fields as `model`, all optional: the body of a PATCH request."""
-    fields: dict[str, Any] = {
-        name: (field.annotation | None, None) for name, field in model.model_fields.items()
-    }
-    return create_model(f"{model.__name__}Update", **fields)
 
 
 def get_or_404[T: SQLModel](session: Session, model: type[T], item_id: int) -> T:

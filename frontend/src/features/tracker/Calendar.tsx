@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
-import PageHeader from '../components/PageHeader.tsx'
-import Timeline from '../components/Timeline.tsx'
+import PageHeader from '../../shared/PageHeader.tsx'
+import GanttTimeline from './GanttTimeline.tsx'
 import {
   addDays,
   dayKey,
@@ -15,7 +15,7 @@ import {
   useOverview,
   type OverviewItem,
   type TrackerEvent,
-} from '../tracker.ts'
+} from './tracker.ts'
 
 const VIEWS = ['agenda', 'month', 'timeline'] as const
 type View = (typeof VIEWS)[number]
@@ -50,7 +50,7 @@ export default function Calendar() {
       )}
       {view === 'agenda' && <Agenda items={items} events={events} />}
       {view === 'month' && <Month events={events} />}
-      {view === 'timeline' && <Timeline items={items} />}
+      {view === 'timeline' && <GanttTimeline items={items} />}
     </>
   )
 }

@@ -1,7 +1,7 @@
 import { Link, useParams, useSearchParams } from 'react-router'
-import ApplicationPanel from '../components/ApplicationPanel.tsx'
-import JobDetails from '../components/JobDetails.tsx'
-import JobDocuments from '../components/JobDocuments.tsx'
+import ApplicationPanel from '../tracker/ApplicationPanel.tsx'
+import JobDetails from './JobDetails.tsx'
+import JobDocuments from '../documents/JobDocuments.tsx'
 
 const TABS = [
   { id: 'details', label: 'Details' },

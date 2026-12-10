@@ -1,9 +1,11 @@
 // Owned by the ingestion feature: job fields (editable, incl. pay override) and listing backups.
-import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { api, ROLE_TYPES, type Job } from '../api.ts'
-import { SOURCE_LABEL, type Snapshot, type SnapshotInfo } from '../ingest.ts'
-import { inputClass } from './AddJob.tsx'
-import Markdown from './Markdown.tsx'
+import { lazy, Suspense, useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { api, ROLE_TYPES, type Job } from '../../shared/api.ts'
+import { SOURCE_LABEL, type Snapshot, type SnapshotInfo } from './ingest.ts'
+import { inputClass } from '../../shared/ui.ts'
+
+// Markdown (KaTeX, highlighting) is a heavy chunk: load it when a description is shown.
+const Markdown = lazy(() => import('../../shared/Markdown.tsx'))
 
 const card = 'rounded-xl border border-slate-200 bg-white p-6 shadow-sm'
 const SENIORITIES = ['Senior', 'Staff', 'Other'] as const
@@ -121,7 +123,11 @@ function JobView({ job, onEdit }: { job: Job; onEdit: () => void }) {
 
       <section className={card}>
         <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Description</h2>
-        {job.description ? <Markdown text={job.description} /> : <p className="text-sm text-slate-400">No description yet.</p>}
+        {job.description ? <Suspense fallback={null}>
+            <div className="prose prose-sm prose-slate max-w-none prose-a:text-indigo-600">
+              <Markdown text={job.description} />
+            </div>
+          </Suspense> : <p className="text-sm text-slate-400">No description yet.</p>}
       </section>
     </>
   )

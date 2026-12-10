@@ -14,7 +14,7 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import PlainTextResponse
 
-from .config import settings
+from ..config import settings
 
 router = APIRouter(prefix="/study", tags=["study"])
 

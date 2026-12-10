@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { api, type StudyNote } from '../api.ts'
-import Markdown from '../components/StudyMarkdown.tsx'
-import PageHeader from '../components/PageHeader.tsx'
+import { api, type StudyNote } from '../../shared/api.ts'
+import Markdown from '../../shared/Markdown.tsx'
+import PageHeader from '../../shared/PageHeader.tsx'
 
 interface Heading {
   id: string

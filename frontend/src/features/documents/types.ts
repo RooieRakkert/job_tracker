@@ -1,6 +1,6 @@
 // Resume versions and cover letters. `ResumeVersion.content` is a JSON string in the
-// `Resume` format below, validated by backend/src/job_tracker/documents.py (keep in sync).
-import type { RoleType } from '../api.ts'
+// `Resume` format below, validated by backend/src/job_tracker/resume.py (keep in sync).
+import type { RoleType } from '../../shared/api.ts'
 
 export interface Resume {
   name: string // first word is set in bold, like the original layout

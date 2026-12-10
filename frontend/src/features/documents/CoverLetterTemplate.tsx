@@ -1,6 +1,6 @@
 // A4 cover letter in the same style as the resume: name header, contact line, Markdown body.
-import type { Job } from '../api.ts'
-import { Markdown } from './Markdown.tsx'
+import type { Job } from '../../shared/api.ts'
+import { Markdown } from './DocText.tsx'
 import { FullName } from './ResumeTemplate.tsx'
 import type { Resume } from './types.ts'
 

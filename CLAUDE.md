@@ -9,11 +9,22 @@ Principles: YAGNI, KISS, DRY. Lightweight and fast. Cross-platform (Windows + ma
   backend pytest, the frontend type check/build and the Playwright end-to-end tests.
 - Every feature adds end-to-end tests for its user flows in `frontend/e2e/<feature>.spec.ts`
   (and backend tests in `backend/tests/`). E2E tests use their own temp database and ports.
-- Local git only. Never add a remote or push.
+- Git: commit locally as you go. Push to `origin` only when the user asks. Never commit anything from `data/`.
 - `data/` (database, listing backups, resume PDFs) is personal and gitignored. Never commit it.
 - The app has **no built-in LLM and no API key**. Claude Code does all language work when
-  Bouke asks, and writes results through the app's API (http://localhost:8000/api, docs at
+  the user asks, and writes results through the app's API (http://localhost:8000/api, docs at
   `/docs`). Start the app with `start.ps1` / `start.sh` if it isn't running.
+
+## Code layout (keep it consistent)
+- `backend/src/job_tracker/`: `models.py` = tables and their editable `*Base` fields; `schemas.py` =
+  every other Pydantic model the API accepts/returns; `resume.py` = resume JSON format;
+  `listing.py` = HTML/URL parsing; `crud.py` = generic CRUD router; `api/` = one router module
+  per area (jobs, applications [history, overview, interviews, tasks], documents, study, profile).
+  A new simple resource = `*Base` + table in models.py + one `crud_router(...)` line in its api module.
+- `frontend/src/`: `features/<area>/` (jobs, tracker, documents, study) hold pages and their
+  components; `shared/` holds what several features use (api client, ui classes, Layout, Markdown,
+  Hint). Shared Tailwind class strings live in `shared/ui.ts`, never copied per file.
+- Profile photo for the resume: drop a square image at `data/profile/photo.jpg` (gitignored).
 
 ## API notes
 - Datetimes (e.g. `Interview.scheduled_at`) must include a timezone offset or `Z`.
@@ -25,7 +36,7 @@ Principles: YAGNI, KISS, DRY. Lightweight and fast. Cross-platform (Windows + ma
   Use this (not `PATCH /api/applications/{id}` status) to record things that happened in the past.
   Store day-only dates at midday, e.g. `2026-12-03T12:00:00+01:00`.
 
-## Workflows Bouke will prompt
+## Workflows the user will prompt
 - **"Parse new jobs"**: the app saves each listing (URL fetch, pasted text or saved HTML) as a
   job with a snapshot; only structured page data (JSON-LD, og:title) is prefilled.
   1. `GET /api/jobs/unparsed` returns `[{job, snapshot_id, text}]`: every job without a
@@ -53,7 +64,7 @@ Principles: YAGNI, KISS, DRY. Lightweight and fast. Cross-platform (Windows + ma
 - Then link it: `PATCH /api/applications/{id}` with `{"resume_version_id": new_id}` (find the
   application with `GET /api/applications?job_id=N`). Same for `cover_letter_id`.
 - **`content` is a JSON string** (validated; unknown keys are rejected; full schema at
-  `GET /api/resumes/schema`; TypeScript type in `frontend/src/documents/types.ts`):
+  `GET /api/resumes/schema`; TypeScript type in `frontend/src/features/documents/types.ts`):
   ```json
   {
     "name": "Jane Doe",                       // first word is set in bold

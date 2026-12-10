@@ -4,9 +4,9 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from .api import api
 from .config import settings
 from .db import init_db
-from .routers import api
 
 
 @asynccontextmanager

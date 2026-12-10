@@ -1,12 +1,12 @@
 // Owned by the tracker feature: timeline (status steps and tasks), interviews and notes.
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import Hint from './Hint.tsx'
-import { api, STATUSES, type Application, type Status } from '../api.ts'
+import { inputClass } from '../../shared/ui.ts'
+import Hint from '../../shared/Hint.tsx'
+import { api, STATUSES, type Application, type Status } from '../../shared/api.ts'
 import {
   fmtDate,
   fmtTime,
   fromLocalInput,
-  inputClass,
   OUTCOMES,
   parseDay,
   relDay,
@@ -18,7 +18,7 @@ import {
   type Interview,
   type StatusEvent,
   type Task,
-} from '../tracker.ts'
+} from './tracker.ts'
 
 const STAGES = ['Recruiter screen', 'Hiring manager', 'Coding', 'ML system design', 'ML breadth', 'Case study', 'Behavioral', 'Take-home', 'Onsite', 'Team match']
 
@@ -89,7 +89,7 @@ export default function ApplicationPanel({ jobId }: { jobId: number }) {
       </header>
 
       <div className="space-y-8 p-6">
-        <Timeline applicationId={application.id} history={history} tasks={tasks} reload={load} />
+        <ApplicationTimeline applicationId={application.id} history={history} tasks={tasks} reload={load} />
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <Interviews applicationId={application.id} interviews={interviews} reload={load} />
@@ -329,7 +329,7 @@ function InterviewForm({
   )
 }
 
-// --- Timeline: status steps and tasks over time ------------------------------------------
+// --- Application timeline: status steps and tasks over time ------------------------------------------
 
 // Dates are edited as plain days; stored at midday local time so they never shift a day.
 const toDay = (iso: string) => {
@@ -348,7 +348,7 @@ const TASK_HINT =
 
 type Entry = { key: string; time: number } & ({ event: StatusEvent } | { task: Task })
 
-function Timeline({
+function ApplicationTimeline({
   applicationId,
   history,
   tasks,

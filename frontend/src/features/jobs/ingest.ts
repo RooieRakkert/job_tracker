@@ -1,5 +1,5 @@
-// Listing ingestion and backups. Types mirror backend/src/job_tracker/ingest.py.
-import type { Job } from './api.ts'
+// Listing ingestion and backups. Types mirror backend/src/job_tracker/schemas.py.
+import type { Job } from '../../shared/api.ts'
 
 export type SnapshotSource = 'url' | 'paste' | 'html_file'
 

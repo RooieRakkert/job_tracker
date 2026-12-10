@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { api, ROLE_TYPES, STATUSES, type Application, type Job, type RoleType, type Status } from '../api.ts'
-import AddJob from '../components/AddJob.tsx'
-import PageHeader from '../components/PageHeader.tsx'
+import { api, ROLE_TYPES, STATUSES, type Application, type Job, type RoleType, type Status } from '../../shared/api.ts'
+import AddJob from '../jobs/AddJob.tsx'
+import PageHeader from '../../shared/PageHeader.tsx'
 import {
   daysBetween,
   fmtDate,
@@ -19,7 +19,7 @@ import {
   today,
   useOverview,
   type OverviewItem,
-} from '../tracker.ts'
+} from './tracker.ts'
 
 const formatPay = (job: Job) =>
   job.pay_min || job.pay_max
