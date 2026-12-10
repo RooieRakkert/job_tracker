@@ -4,10 +4,12 @@ import { api, ROLE_TYPES, type Job } from '../../shared/api.ts'
 import { inputClass } from '../../shared/ui.ts'
 import { ingestListing } from './ingest.ts'
 
-const MODES = { url: 'Link', paste: 'Paste text', file: 'HTML file', manual: 'Manual' } as const
+const MODES = { url: 'Link', paste: 'Paste text', file: 'HTML file', manual: 'No public listing' } as const
+const SOURCES = ['Recruiter email', 'Hiring manager', 'Referral', 'LinkedIn message', 'Networking']
 type Mode = keyof typeof MODES
 
-/** Add a job from a listing URL, pasted text or a saved .html page, then open it. */
+/** Add a job from a listing URL, pasted text or a saved .html page, or by hand when there is
+ *  no public listing (a recruiter email, a hiring manager reaching out), then open it. */
 export default function AddJob() {
   const navigate = useNavigate()
   const [mode, setMode] = useState<Mode>('url')
@@ -29,7 +31,10 @@ export default function AddJob() {
         job = await api.post<Job>('/jobs', {
           company: form.company,
           title: form.title,
-          url: link ?? null,
+          url: null,
+          source: form.source.trim() || null,
+          contact: form.contact.trim() || null,
+          description: form.description.trim() || null,
           role_type: form.role_type || null,
         })
       } else if (mode === 'paste') {
@@ -64,7 +69,8 @@ export default function AddJob() {
 
       {error && <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">{error}</div>}
 
-      <input
+      {mode !== 'manual' && (
+        <input
         type="url"
         value={url}
         onChange={(e) => setUrl(e.target.value)}
@@ -72,7 +78,8 @@ export default function AddJob() {
         autoFocus
         placeholder={mode === 'url' ? 'https://… listing URL' : 'Listing URL (optional, recommended)'}
         className={inputClass}
-      />
+        />
+      )}
 
       {mode === 'paste' && (
         <textarea
@@ -100,7 +107,7 @@ export default function AddJob() {
 
       {mode === 'manual' && (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-          <input name="company" required placeholder="Company" className={inputClass} />
+          <input name="company" required autoFocus placeholder="Company" className={inputClass} />
           <input name="title" required placeholder="Job title" className={inputClass} />
           <select name="role_type" className={inputClass} defaultValue="">
             <option value="">Type…</option>
@@ -108,6 +115,19 @@ export default function AddJob() {
               <option key={r}>{r}</option>
             ))}
           </select>
+          <input name="source" list="job-sources" placeholder="How it reached you (e.g. Recruiter email)" className={inputClass} />
+          <datalist id="job-sources">
+            {SOURCES.map((s) => (
+              <option key={s} value={s} />
+            ))}
+          </datalist>
+          <input name="contact" placeholder="Contact: name, email or profile link" className={`${inputClass} md:col-span-2`} />
+          <textarea
+            name="description"
+            rows={6}
+            placeholder="What you know about the role: paste the message or your notes (Markdown)"
+            className={`${inputClass} md:col-span-3`}
+          />
         </div>
       )}
 

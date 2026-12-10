@@ -62,6 +62,19 @@ function Chip({ children, tone = 'slate' }: { children: ReactNode; tone?: 'slate
   return <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${tones[tone]}`}>{children}</span>
 }
 
+// Contact text with email addresses and links made clickable.
+function ContactText({ text }: { text: string }) {
+  return text.split(/(\S+@\S+\.\S+|https?:\/\/\S+)/g).map((part, i) =>
+    i % 2 === 0 ? (
+      part
+    ) : (
+      <a key={i} href={part.includes('@') ? `mailto:${part}` : part} target="_blank" rel="noreferrer" className="text-indigo-600 hover:underline">
+        {part}
+      </a>
+    ),
+  )
+}
+
 function JobView({ job, onEdit }: { job: Job; onEdit: () => void }) {
   const yoe = range(job.yoe_min, job.yoe_max)
   const pay = range(job.pay_min, job.pay_max, thousands)
@@ -83,6 +96,13 @@ function JobView({ job, onEdit }: { job: Job; onEdit: () => void }) {
                 </>
               )}
             </p>
+            {(job.source || job.contact) && (
+              <p className="mt-1 text-sm text-slate-500">
+                {job.source && <span className="font-medium text-slate-600">{job.source}</span>}
+                {job.source && job.contact && ' · '}
+                {job.contact && <ContactText text={job.contact} />}
+              </p>
+            )}
           </div>
           <button
             onClick={onEdit}
@@ -148,6 +168,8 @@ function EditJob({ job, onDone }: { job: Job; onDone: (saved?: Job) => void }) {
       company: f.company.trim(),
       title: f.title.trim(),
       url: f.url.trim() || null,
+      source: f.source.trim() || null,
+      contact: f.contact.trim() || null,
       location: f.location.trim(),
       region: f.region.trim(),
       role_type: (f.role_type || null) as Job['role_type'],
@@ -201,6 +223,8 @@ function EditJob({ job, onDone }: { job: Job; onDone: (saved?: Job) => void }) {
         {field('Company', text('company', { required: true }), true)}
         {field('Title', text('title', { required: true }), true)}
         {field('Listing URL', text('url', { type: 'url' }), true)}
+        {field('Source (how it reached you)', text('source', { placeholder: 'Recruiter email' }), true)}
+        {field('Contact', text('contact', { placeholder: 'Name, email or profile link' }), true)}
         {field('Location', text('location'))}
         {field('Region', text('region'))}
         {field(

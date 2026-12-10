@@ -46,7 +46,9 @@ class Status(StrEnum):
 class JobBase(SQLModel):
     company: str
     title: str
-    url: str | None = None
+    url: str | None = None  # empty for jobs without a public listing
+    source: str | None = None  # how it reached you, e.g. "Recruiter email", "Referral"
+    contact: str | None = None  # who to talk to: name, email, profile link
     location: str = "Amsterdam, Netherlands"
     region: str = "Netherlands"
     role_type: RoleType | None = None

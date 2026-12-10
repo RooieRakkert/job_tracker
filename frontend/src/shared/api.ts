@@ -20,6 +20,8 @@ export interface Job {
   company: string
   title: string
   url: string | null
+  source: string | null
+  contact: string | null
   location: string
   region: string
   role_type: RoleType | null
