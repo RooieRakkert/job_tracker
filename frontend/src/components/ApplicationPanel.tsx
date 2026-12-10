@@ -214,6 +214,11 @@ function InterviewCard({ interview: i, onEdit, onDelete }: { interview: Intervie
               <span>{i.location}</span>
             ))}
           {i.interviewers && <span>with {i.interviewers}</span>}
+          {!when && (
+            <button onClick={onEdit} className="font-medium text-indigo-600 hover:underline">
+              Set date & time
+            </button>
+          )}
         </div>
         {i.prep_notes && <NoteBlock label="Prep">{i.prep_notes}</NoteBlock>}
         {i.notes && <NoteBlock label="Notes">{i.notes}</NoteBlock>}
@@ -415,7 +420,10 @@ function History({ applicationId, history, reload }: { applicationId: number; hi
   const field = 'rounded-lg border border-slate-300 px-2 py-1 text-sm text-slate-700'
   return (
     <div>
-      <SectionTitle>History</SectionTitle>
+      <SectionTitle>Status history</SectionTitle>
+      <p className="mb-3 text-xs text-slate-400">
+        When the status changed. A call or meeting date goes under Interviews, so it shows up in the calendar.
+      </p>
       <ol className="relative ml-1 space-y-3 border-l border-slate-200 pl-5">
         {[...history].reverse().map((e) => (
           <li key={e.id} className="group relative flex flex-wrap items-center gap-2">

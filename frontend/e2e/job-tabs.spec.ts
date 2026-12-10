@@ -20,6 +20,9 @@ test('job page has Details and Application tabs; history dates are editable', as
     .poll(async () => (await (await request.get(`/api/applications/${application.id}`)).json()).applied_on)
     .toBe('2026-12-03')
 
+  // Wait for the list to show both steps (Applied is the newest, so first) before editing it.
+  await expect(page.getByLabel('Date of step')).toHaveCount(2)
+  await expect(page.getByLabel('Pipeline step').first()).toHaveValue('Applied')
   await page.getByLabel('Date of step').first().fill('2026-12-05')
   await expect
     .poll(async () => (await (await request.get(`/api/applications/${application.id}`)).json()).applied_on)
